@@ -1,0 +1,19 @@
+name: portfolio
+
+services:
+  portfolio:
+    build: .
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=n8n_default"
+      - "traefik.http.routers.portfolio.rule=Host(`portfolio.srv2097361.hstgr.cloud`)"
+      - "traefik.http.routers.portfolio.entrypoints=websecure"
+      - "traefik.http.routers.portfolio.tls.certresolver=mytlschallenge"
+      - "traefik.http.services.portfolio.loadbalancer.server.port=3000"
+    networks:
+      - n8n_default
+
+networks:
+  n8n_default:
+    external: true
