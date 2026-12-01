@@ -3,6 +3,8 @@ name: portfolio
 services:
   portfolio:
     build: .
+     env_file:
+      - .env
     restart: unless-stopped
     labels:
       - "traefik.enable=true"
